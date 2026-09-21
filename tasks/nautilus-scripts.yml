@@ -15,28 +15,28 @@
   - when: nautilus_scripts_reset == true
     block:
 
-  - name: Reset scripts directory {{ nautilus_scripts_path }} - Find files
-    ansible.builtin.find:
-      paths: "{{ nautilus_scripts_path }}"
-      recurse: false
-      file_type: any
-    register: __nautilus_scripts_reset_found
+    - name: Reset scripts directory {{ nautilus_scripts_path }} - Find files
+      ansible.builtin.find:
+        paths: "{{ nautilus_scripts_path }}"
+        recurse: false
+        file_type: any
+      register: __nautilus_scripts_reset_found
 
-  - when: __nautilus_scripts_reset_found.files | length > 0
-    name: Reset scripts directory {{ nautilus_scripts_path }} - Remove found files
-    loop: "{{ __nautilus_scripts_reset_found.files }}"
-    ansible.builtin.file:
-      path: "{{ item.path }}"
-      state: absent
+    - when: __nautilus_scripts_reset_found.files | length > 0
+      name: Reset scripts directory {{ nautilus_scripts_path }} - Remove found files
+      loop: "{{ __nautilus_scripts_reset_found.files }}"
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
 
-# zenity
-- name: Install requirements (zenity libnotify-bin)
-  become: true
-  ansible.builtin.apt:
-    state: present
-    name:
-      - zenity
-      - libnotify-bin
+  # zenity
+  - name: Install requirements (zenity libnotify-bin)
+    become: true
+    ansible.builtin.apt:
+      state: present
+      name:
+        - zenity
+        - libnotify-bin
 
   # imagemagick
   # selects the items of nautilus_scripts that pass the 'search' test which uses a regex
@@ -103,14 +103,14 @@
       owner: "{{ nautilus_user }}"
       group: "{{ nautilus_user }}"
 
-# copy scripts
-- when: nautilus_scripts | length > 0
-  name: Copy scripts {{ nautilus_scripts }} to {{ nautilus_scripts_path }}
-  become: true
-  loop: "{{ nautilus_scripts }}"
-  ansible.builtin.copy:
-    src: "scripts/{{ item }}" # img/convert-to-png.sh
-    dest: "{{ nautilus_scripts_path }}/{{ item }}"
-    owner: "{{ nautilus_user }}"
-    group: "{{ nautilus_user }}"
-    mode: "u=rwx,g=,o="
+  # copy scripts
+  - when: nautilus_scripts | length > 0
+    name: Copy scripts {{ nautilus_scripts }} to {{ nautilus_scripts_path }}
+    become: true
+    loop: "{{ nautilus_scripts }}"
+    ansible.builtin.copy:
+      src: "scripts/{{ item }}" # img/convert-to-png.sh
+      dest: "{{ nautilus_scripts_path }}/{{ item }}"
+      owner: "{{ nautilus_user }}"
+      group: "{{ nautilus_user }}"
+      mode: "u=rwx,g=,o="
