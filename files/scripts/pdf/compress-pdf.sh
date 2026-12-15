@@ -43,7 +43,7 @@ function main {
 		--forms \
 		--text="Einstellungen" \
 		--add-combo="Bild-Qualität" \
-		--combo-values="36 dpi|48 dpi|72 dpi|144 dpi|" \
+		--combo-values="36 dpi|48 dpi|72 dpi|144 dpi|300 dpi|" \
 		--add-combo="Farbmodus" \
 		--combo-values="Farbe|Graustufen" \
 	)
@@ -85,7 +85,7 @@ function main {
 	for selected_path in "${@}"; do
 		
 		local selected_name=$(basename "${selected_path}")
-		local out_filename=${selected_name%.*}${OUTPUT_SUFFIX}.${selected_name##*.}
+		local out_filename=${selected_name%.*}${OUTPUT_SUFFIX}-${img_res}dpi.${selected_name##*.}
 		local out_basename=$(basename "${out_filename}")
 		local tmp_filename=tmp-${out_basename}
 		
@@ -132,7 +132,7 @@ function main {
 			-dMonoImageResolution=${img_res} \
 			-dMonoImageDownsampleThreshold="1.0" \
 			-dPreserveAnnots=false \
-			-sOutputFile=${tmp_filename} \
+			-sOutputFile="${tmp_filename}" \
 			${GRAY_SCALE_ARGS} \
 			"${selected_path}" & echo -e "${!}\n"
 			# we output the pid so that it passes the pipe
