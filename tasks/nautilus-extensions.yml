@@ -1,5 +1,5 @@
 ---
-- tags: [nautilus-extensions]
+- tags: [role-nautilus-extensions]
   vars:
     __nautilus_extensions_path: "{{ __nautilus_extensions_path_user if nautilus_extensions_scope == 'user' else __nautilus_extensions_path_system }}"
   block:

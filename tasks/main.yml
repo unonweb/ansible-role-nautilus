@@ -1,7 +1,6 @@
 ---
 - name: nautilus role
-  tags:
-    - nautilus
+  tags: [role-nautilus]
   block:
 
   # assert
