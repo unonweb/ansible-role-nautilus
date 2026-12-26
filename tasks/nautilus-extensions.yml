@@ -1,16 +1,16 @@
 ---
 - tags: [role-nautilus-extensions]
+  when: nautilus_extensions | length > 0
   vars:
     __nautilus_extensions_path: "{{ __nautilus_extensions_path_user if nautilus_extensions_scope == 'user' else __nautilus_extensions_path_system }}"
   block:
 
-  # apt
-  - name: Install python3-nautilus
+  - name: Install python bindings for nautilus
     become: true
-    ansible.builtin.apt:
+    ansible.builtin.package:
       state: present
       name:
-        - python3-nautilus
+      - "{{ __nautilus_package_python_bindings }}"
 
   # reset
   - when: nautilus_extensions_reset == true
@@ -23,8 +23,8 @@
         file_type: any
       register: __nautilus_extensions_reset_found
 
-    - when: __nautilus_extensions_reset_found.files | length > 0
-      name: Reset directory {{ __nautilus_extensions_path }} - Remove found files
+    - name: Reset directory {{ __nautilus_extensions_path }} - Remove found files
+      when: __nautilus_extensions_reset_found.files | length > 0
       loop: "{{ __nautilus_extensions_reset_found.files }}"
       ansible.builtin.file:
         path: "{{ item.path }}"
@@ -38,10 +38,11 @@
       path: "{{ __nautilus_extensions_path }}"
       owner: "{{ nautilus_user if nautilus_extensions_scope == 'user' else 'root' }}"
       group: "{{ nautilus_user if nautilus_extensions_scope == 'user' else 'root' }}"
+      mode: "770"
 
   # copy extensions
-  - when: nautilus_extensions | length > 0
-    name: Copy {{ nautilus_extensions }} to {{ __nautilus_extensions_path }}
+  - name: Copy {{ nautilus_extensions }} to {{ __nautilus_extensions_path }}
+    when: nautilus_extensions | length > 0
     become: true
     loop: "{{ nautilus_extensions }}"
     ansible.builtin.copy:
@@ -49,3 +50,4 @@
       dest: "{{ __nautilus_extensions_path }}/{{ item }}"
       owner: "{{ nautilus_user if nautilus_extensions_scope == 'user' else 'root' }}"
       group: "{{ nautilus_user if nautilus_extensions_scope == 'user' else 'root' }}"
+      mode: "770"

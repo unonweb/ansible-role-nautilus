@@ -1,0 +1,8 @@
+---
+__nautilus_package_libnotify: libnotify-bin
+__nautilus_package_zenity: zenity
+__nautilus_package_imagemagick: imagemagick
+__nautilus_package_tesseract: tesseract-ocr
+__nautilus_package_ffmpeg: ffmpeg
+__nautilus_package_gpg: gpg
+__nautilus_package_python_bindings: python3-nautilus

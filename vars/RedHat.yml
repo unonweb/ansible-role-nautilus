@@ -1,0 +1,8 @@
+---
+__nautilus_package_libnotify: libnotify
+__nautilus_package_zenity: zenity
+__nautilus_package_imagemagick: ImageMagick
+__nautilus_package_tesseract: tesseract
+__nautilus_package_ffmpeg: ffmpeg-free
+__nautilus_package_gpg: gnupg2
+__nautilus_package_python_bindings: nautilus-python

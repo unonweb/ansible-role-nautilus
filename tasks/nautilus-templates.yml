@@ -1,7 +1,8 @@
 ---
 - tags: [role-nautilus-templates]
+  when: nautilus_templates | length > 0
   block:
-    
+
   # assert
   - name: Check {{ nautilus_templates_path }}
     ansible.builtin.assert:
@@ -16,6 +17,7 @@
       path: "{{ nautilus_templates_path }}"
       owner: "{{ nautilus_user }}"
       group: "{{ nautilus_user }}"
+      mode: "770"
 
   # copy templates
   - name: Copy {{ nautilus_templates }} to {{ nautilus_templates_path }}
@@ -26,4 +28,4 @@
       dest: "{{ nautilus_templates_path }}/{{ item }}"
       owner: "{{ nautilus_user }}"
       group: "{{ nautilus_user }}"
-      mode: u=rw,g=,o=
+      mode: "u=rw,g=,o="

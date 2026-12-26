@@ -1,4 +1,13 @@
-LINKS
+ABOUT
+=====
+
+A radically simple Ansible role for Nautilus.
+Tested with:
+- Debian 13
+- Fedora 45
+
+
+NOTES
 =====
 
 - https://itsfoss.com/nautilus-tips-tweaks/

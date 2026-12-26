@@ -3,29 +3,20 @@
   tags: [role-nautilus]
   block:
 
-  # assert
-  - name: Assertions for nautilus role
+  - name: Assertions for nautilus
     ansible.builtin.assert:
       that:
-      - nautilus_scripts_path != None
-      - nautilus_templates_path != None
+      - nautilus_user != ""
 
-  # apt
-  - name: Install apt packages
+  - name: Include OS-specific variables
+    ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
+
+  - name: Install nautilus
     become: true
-    ansible.builtin.apt:
+    ansible.builtin.package:
       state: present
-      name:
-      - nautilus
+      name: nautilus
 
-  # nautilus_scripts
-  - when: nautilus_scripts | length > 0
-    ansible.builtin.import_tasks: nautilus-scripts.yml
-
-  # nautilus_templates
-  - when: nautilus_templates | length > 0
-    ansible.builtin.import_tasks: nautilus-templates.yml
-
-  # nautilus_extensions
-  - when: nautilus_extensions | length > 0
-    ansible.builtin.import_tasks: nautilus-extensions.yml
+  - ansible.builtin.import_tasks: nautilus-scripts.yml
+  - ansible.builtin.import_tasks: nautilus-templates.yml
+  - ansible.builtin.import_tasks: nautilus-extensions.yml
